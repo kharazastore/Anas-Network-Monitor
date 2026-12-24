@@ -1,0 +1,16 @@
+name: Windows Desktop
+on:
+  push:
+    paths: ['windows/**', '.github/workflows/windows-build.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Windows application
+        run: msbuild windows/AnasNetworkMonitor.sln /p:Configuration=Release /p:Platform="Any CPU"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Anas-Network-Monitor-Windows
+          path: windows/bin/Release/
