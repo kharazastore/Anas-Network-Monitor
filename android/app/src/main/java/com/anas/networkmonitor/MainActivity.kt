@@ -46,6 +46,10 @@ class MainActivity : Activity() {
         savedRx = prefs.getLong("rx", 0L)
         savedTx = prefs.getLong("tx", 0L)
         savedMobile = prefs.getLong("mobile", 0L)
+        lastRx = prefs.getLong("last_rx", -1L)
+        lastTx = prefs.getLong("last_tx", -1L)
+        lastMobileRx = prefs.getLong("last_mobile_rx", -1L)
+        lastMobileTx = prefs.getLong("last_mobile_tx", -1L)
         buildUi()
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 41)
@@ -97,9 +101,11 @@ class MainActivity : Activity() {
             prefs.edit().putLong(dayKey, prefs.getLong(dayKey, 0L) + drx + dtx).apply()
         }
         lastRx = rx; lastTx = tx; lastMobileRx = mrx; lastMobileTx = mtx
+        prefs.edit().putLong("last_rx", rx).putLong("last_tx", tx)
+            .putLong("last_mobile_rx", mrx).putLong("last_mobile_tx", mtx).apply()
 
-        download.text = "Download (session): ${format(savedRx)}"
-        upload.text = "Upload (session): ${format(savedTx)}"
+        download.text = "Download saved: ${format(savedRx)}"
+        upload.text = "Upload saved: ${format(savedTx)}"
         total.text = "Total saved: ${format(savedRx + savedTx)}"
         mobile.text = "Mobile data saved: ${format(savedMobile)}"
         history.text = "Today: ${format(todayUsage())}"
