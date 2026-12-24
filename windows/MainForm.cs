@@ -66,13 +66,14 @@ namespace AnasNetworkMonitor
                 var lines = File.Exists(store) ? File.ReadAllLines(store) : new string[0];
                 if (lines.Length >= 2) { long.TryParse(lines[0], out savedRx); long.TryParse(lines[1], out savedTx); }
                 if (lines.Length >= 4 && lines[2] == dayKey) long.TryParse(lines[3], out todayBytes);
+                if (lines.Length >= 6) { long.TryParse(lines[4], out lastRx); long.TryParse(lines[5], out lastTx); }
             }
             catch { }
         }
 
         private void Save()
         {
-            try { File.WriteAllLines(store, new[] { savedRx.ToString(), savedTx.ToString(), dayKey, todayBytes.ToString() }); } catch { }
+            try { File.WriteAllLines(store, new[] { savedRx.ToString(), savedTx.ToString(), dayKey, todayBytes.ToString(), lastRx.ToString(), lastTx.ToString() }); } catch { }
         }
 
         private void Sample()
@@ -92,6 +93,7 @@ namespace AnasNetworkMonitor
                 Save();
             }
             lastRx = rx; lastTx = tx;
+            Save();
             down.Text = "Download (saved): " + Format(savedRx);
             up.Text = "Upload (saved): " + Format(savedTx);
             total.Text = "Saved total: " + Format(savedRx + savedTx);
